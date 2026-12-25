@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shajarah family tree</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:20px system-ui,sans-serif;color:#111;background:#fff}</style></head>
+<body><p id="p">Opening the family tree… <span lang="ur" dir="rtl">شجرہ کھل رہا ہے</span></p>
+<script>
+/* Shows the newest family tree. family.html is the copy kept here; NEWEST is asked for a later one, and if it is slow or away the copy is shown. */
+const NEWEST='__NEWEST__',COPY='2026-12-25T17:24:05.000Z';
+(async()=>{
+ const own=fetch('family.html').then(r=>{if(!r.ok)throw 0;return r.text()});own.catch(()=>{});
+ let t='';
+ if(NEWEST.startsWith('http'))try{const c=new AbortController(),w=setTimeout(()=>c.abort(),4000),r=await fetch(NEWEST+'?since='+COPY,{signal:c.signal,referrerPolicy:'no-referrer'});clearTimeout(w);if(r.status===200)t=await r.text()}catch(e){}
+ try{t=t||await own;document.open();document.write(t);document.close()}
+ catch(e){document.getElementById('p').textContent='The family tree could not be opened. Check your connection and open the link again.'}
+})();
+</script></body></html>
