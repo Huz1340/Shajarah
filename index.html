@@ -5,7 +5,7 @@
 <body><p id="p">Opening the family tree… <span lang="ur" dir="rtl">شجرہ کھل رہا ہے</span></p>
 <script>
 /* Shows the newest family tree. family.html is the copy kept here; NEWEST is asked for a later one, and if it is slow or away the copy is shown. */
-const NEWEST='__NEWEST__',COPY='2026-12-25T17:24:05.000Z';
+const NEWEST='https://shajarah-tree.netlify.app/latest',COPY='2026-12-25T17:24:05.000Z';
 (async()=>{
  const own=fetch('family.html').then(r=>{if(!r.ok)throw 0;return r.text()});own.catch(()=>{});
  let t='';
